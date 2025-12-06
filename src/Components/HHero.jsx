@@ -3,7 +3,17 @@ import { IoPeopleCircleOutline } from "react-icons/io5";
 import { IoMdMenu } from "react-icons/io";
 import { BsFillTelephoneOutboundFill } from "react-icons/bs";
 import { BsAirplaneFill } from "react-icons/bs";
+import AOS from "aos";
+import "aos/dist/aos.css";
+import { AiOutlineClose } from "react-icons/ai";
 function HHero() {
+  // Initialize AOS for animations
+   useEffect(() => {
+    AOS.init({
+      duration: 1200,  // animation duration
+      once: true       // animate only once
+    });
+  }, []);
   const [menu, setMenu] = useState(false);
   // const [isScrolled, setIsScrolled] = useState(false); // 👈 add this
   const images = ["/Angkor4.jpg", "/Angkor2.jpg", "/Angkor3.jpg"];
@@ -14,6 +24,11 @@ function HHero() {
   const [msgIndex, setMsgIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [showCursor, setShowCursor] = useState(true);
+  const [isopen,setIsopen]=useState(false);
+  
+  const toggle=()=>{
+    setIsopen(!isopen);
+  }
 
   // background auto slide
   useEffect(() => {
@@ -70,7 +85,7 @@ function HHero() {
           className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 
           ${isScrolled ? "bg-[#231F1F] shadow-lg" : "bg-transparent"}`}
         > */}
-          <div className={`k top-0 w-full z-50 fixed  transition-all duration-700 ${isscroll?"bg-[#231F1F]":"tranform"}`}>
+          <div className={` top-0 w-full z-50 fixed  transition-all duration-700 ${isscroll?"bg-[#231F1F]":"tranform"}`}>
               <div className="flex justify-between p-7">
             {/* Desktop header */}
             <div className="hidden lg:flex w-full justify-between items-center text-white">
@@ -97,8 +112,19 @@ function HHero() {
               <IoPeopleCircleOutline className="text-3xl" />
               <h1 className="text-xl font-bold">ខ្មែរ-Tour</h1>
               <button onClick={() => setMenu(!menu)}>
-                <IoMdMenu className="text-3xl" />
+                <IoMdMenu onClick={toggle} className="text-3xl" />
               </button>
+              
+            </div>
+            <div  className={`   fixed top-0 h-full w-[80%] bg-white z-50 transition-all duration-500 ease-in-out shadow-lg ${isopen ? "right-0":"-right-full"}`}>
+              <button
+    onClick={toggle}
+    className="absolute top-5 right-5 text-3xl text-black"
+  >
+    <AiOutlineClose />
+  </button>
+                
+
             </div>
           </div>
         </div>
@@ -114,7 +140,7 @@ function HHero() {
             ចូលរួមក្នុងដំណើរកំសាន្តប្លែកៗមួយជាមួយនឹងការណែនាំពីអ្នកដឹកនាំទេសចរជំនាញ។
           </p>
           <div className="flex gap-5"> 
-              <button className="bg-green-400 hover:bg-green-600 transition-transform duration-700 active:ring-1 font-battambong py-2 mt-5 rounded-full px-5 cursor-pointer sm:text-md">
+              <button className="bg-green-400 hover:bg-green-600 transition-transform duration-700 active:ring-1 font-battambong py-2 mt-5 rounded-full px-3 cursor-pointer sm:text-md">
               <div className="flex gap-2 justify-center items-center">
                 <BsAirplaneFill />
                 តោះយើង 
